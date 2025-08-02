@@ -1,0 +1,513 @@
+/* Start Variables */
+:root {
+  --main-color: #10cab7; /* اللون الرئيسي (أزرق مخضر فاتح) */
+  --secondary-color: #2c4755; /* لون ثانوي (رمادي مزرق غامق) */
+  --section-padding: 60px; /* الحشوة حول الأقسام */
+  --section-background: #f6f6f6; /* لون خلفية الأقسام */
+  --main-duration: 0.5s; /* مدة التحولات (Transitions) */
+}
+
+/* End Variables */
+/* Start Global Rules */
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;        /*(scroll) تجعل التمرير داخل الصفحة يتم بسلاسة وانسيابية بدل ما يكون مفاجئ.*/
+}
+body {
+  font-family: "Work Sans", sans-serif;
+}
+.container {
+  padding-left: 20px;
+  padding-right:20px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Small */
+@media (min-width: 768px) {
+  .container {
+    width: 750px;
+  }
+}
+/* Medium */
+@media (min-width: 992px) {
+  .container {
+    width: 970px;
+  }
+}
+/* Large */
+@media (min-width: 1200px) {
+  .container {
+    width: 1170px;
+  }
+}
+/* End Global Rules */
+
+
+/* <!-- Start Header Home section --> */
+
+.header{
+    padding: 15px;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header .logo {
+  width: 80px;
+}
+.header .links {
+  position: relative;}
+
+  .header .links .icon{
+    width: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  
+  .header .links .icon span{
+    background-color:black;
+    margin-bottom: 4px;
+    
+  }
+
+.header .links .icon span:first-child {
+ height: 2px;
+  width: 100%;
+}
+.header .links .icon span:nth-child(2) {
+height: 1.5px;
+    width: 50%;
+  transition: var(--main-duration); 
+}
+.header .links .icon span:last-child {
+  height: 2.3px;
+  width: 100%;
+}
+.header .links:hover .icon span:nth-child(2) {
+ width: 100%;
+}
+
+.header .links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: white;
+  position: absolute;     /*يخرج من التدفق الطبيعي للصفحة وتقدر تحطه في أي مكان تريده (باستخدام top, right, bottom, left).
+
+*/
+  right: 0;
+  min-width: 200px;
+   top: calc(100% + 15px);/* لعمل قائمه منسدله */
+  z-index: 1;
+  display: none;     /*"اخفِ العنصر تمامًا من الصفحة، كأنه مش موجود."*/
+}
+
+.header .links ul::before {
+  content: "";
+  border-width: 10px;
+  border-style: solid;
+  border-color: transparent transparent #f6f6f6 transparent;   /* tooltips  رسم سهم مثلثي صغير يشير إلى عنصر، وغالبًا ما تُستخدم مع القوائم المنسدلة أو الـ .*/
+  position: absolute;
+  right: 5px;
+  top: -20px;
+}
+
+.header .links:hover ul {
+  display: block;
+}
+.header .links ul li a {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color:rgba(15, 14, 13, 0.526);
+  transition: var(--main-duration);                /*root اللى موجود ف اول الصفحه ف css يُفعل حركة انتقالية عند تغيّر الخصائص (مثل عند التمرير بالماوس)، ويأخذ القيمة من متغير CSS.*/
+}
+.header .links ul li a:hover {
+  padding-left: 25px;
+}
+.header .links ul li:not(:last-child) a {            
+border-bottom-width: 1px;
+border-bottom-style: solid;
+border-bottom-color: #ddd;
+/*=border-bottom: 1px solid #ddd;اختصار الخصائص*/
+}
+
+
+/* <!-- end Header Home section --> */
+
+
+
+/* <!-- Start Landing Section --> */
+
+
+.landing {
+  background-image: url(../img/landing.jpg);
+  background-size: cover;
+  height: calc(100vh - 64px);  /*جعل ارتفاع العنصر يساوي طول الشاشة بالكامل ناقص 64 (مثلاً: شريط علوي).
+📌 تُستخدم في:
+جعل قسم يغطي الشاشة بدون أن يختفي خلف الهيدر.*/
+  position: relative;
+}
+.landing .intro-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);  /*  🟢 هذا يجعل العنصر يتوسّط بالكامل داخل العنصر الأب 
+   حرّك العنصر بمقدار نصف حجمه إلى اليسار (-50%) وإلى الأعلى (-50%).  
+  🎯 متى نستخدمها؟
+عند استخدام:
+position: absolute;
+top: 50%;
+left: 50%;
+  */
+  text-align: center;
+  width: 320px;
+  max-width: 100%;          /*أقصى عرض للعنصر يجب ألا يتجاوز 100% من عرض الحاوية (العنصر الأب).*/
+}
+.landing .intro-text h1 {
+  margin: 0;
+  font-weight: bold;
+  font-size: 50px;
+  color: var(--main-color);    /* root تستدعي قيمة متغير معرف سابقًا.موجود فوق ف */
+}
+.landing .intro-text p {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+/* <!-- end Landing Section --> */
+
+/* Start Features */
+.features {
+  padding-top: 60px;
+  padding-bottom:60px;
+  background-color: #f6f6f6
+}
+.features .container {
+  display: grid;    
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));    /*
+  repeat(...) → تكرار الأعمدة.
+
+auto-fill → يضيف أكبر عدد ممكن من الأعمدة حسب المساحة المتاحة.
+
+minmax(300px, 1fr) →
+
+الحد الأدنى: 300px
+
+الحد الأقصى: 1fr (جزء متساوي من المساحة)
+
+📌 يعني:
+العنصر الواحد يكون على الأقل 300px
+وإذا فيه مساحة زيادة، يتمدد وياخد جزء من العرض بالتساوي.*/
+
+  grid-gap: 20px;         /*يضيف مسافة 20px بين كل عنصر وآخر في الشبكة (أفقيًا وعموديًا).*/
+}
+.features .feat {
+  padding: 20px;
+  text-align: center;
+}
+/* .features .feat i {
+  color: var(--main-color) !important ;
+} */
+.features .feat h3 {
+  font-weight: 800;
+  margin: 30px 0;
+  }
+.features .feat p {
+  line-height: 1.8;
+  color: gray;
+  font-size: 17px;
+}
+/* End Features */
+
+/* <!-- Start Services Section --> */
+.special-heading{
+color: #ebeced;
+    font-size: 100px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: -3px;
+    margin: 0;
+}
+.special-heading + p {          /*+  ← يحدد العنصر <p> الذي يأتي مباشرة بعده في نفس المستوى داخل HTML.*/
+    margin: -39px 0 0;
+    font-size: 21px;
+    text-align: center;
+    color: #797979;
+}
+.services {
+  padding-top: 60px;
+  padding-bottom:60px;
+}
+
+.services .services-content {
+  display: grid;  
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+  /* عدد الأعمدة حسب المتاح، كل عمود بعرض لا يقل عن 300px */
+  grid-gap: 30px; /* مسافة بين الأعمدة */
+  margin-top: 100px; 
+}
+
+.services .services-content .srv {
+  display: flex; 
+  margin-bottom: 40px; }
+
+/* تنسيق خاص بالشاشات الصغيرة (موبايل مثلاً) */
+@media (max-width: 767px) {
+  .services .services-content .srv {
+    flex-direction: column;  
+    text-align: center;      
+  }
+}
+
+.services .services-content .srv i {
+  color: var(--main-color); 
+  flex-basis: 60px;          /* ❗ "خلي العنصر <i> (الأيقونة) ياخد عرض ابتدائي 60px داخل العنصر اللي فيه display: flex."*/
+}
+
+.services .services-content .srv .text {
+  flex: 1;  /* النص يأخذ بقية المساحة المتاحة */
+}
+
+.services .services-content .srv .text h3 {
+  margin: 0 0 20px;  
+}
+
+.services .services-content .srv .text p {
+  color: #444;       
+  font-weight: 300;  
+  line-height: 1.6;   
+}
+
+.services .services-content .image {
+  text-align: center;  
+  position: relative; 
+}
+
+
+.services .services-content .image::before {  /*نصر وهمي يتم إضافته قبل محتوى العنصر*/
+  content: "";               /*ضروري لتفعيل العنصر الوهمي، حتى لو فارغ*/         
+  background-color: var(--secondary-color);   /*يعطيه لون الخلفية المحدد في المتغير*/  
+  width: 100px;                        /*جعل عرض العنصر الوهمي 100 بكسل*/  
+  height: calc(100% + 100px);       /* يجعل ارتفاعه يساوي ارتفاع العنصر + 100 بكسل (علشان يتعدى الصورة).*/ 
+  top: -50px;                         /*يحرك العنصر لأعلى 50 بكسل (علشان يتوسط الصورة).*/
+  position: absolute;                /*  يجعله حر الحركة ويأخذ مرجعه من العنصر الأب (اللي فيه position: relative).*/
+  right: 0;                          /*لزقه في أقصى اليمين*/
+  z-index: -1;                        /* خلف الصورة */
+}
+
+.services .services-content .image img {
+  width: 260px; 
+}
+
+/* .services .services-content.image img {
+transition: transform 0.5s ease-in-out;
+}
+
+.services .services-content.image img:hover {
+ transform: scale(1.1); }/* تكبير بسيط 
+ */
+
+/* إخفاء الصورة الجانبية في الشاشات الصغيرة */
+@media (max-width: 1199px) {
+  .image-column {
+    display: none;
+  }
+}
+
+
+/* <!-- end Services Section --> */
+
+
+/* Start Portfolio */
+.portfolio {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+  background-color: var(--section-background);
+}
+.portfolio .portfolio-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-gap: 30px;
+  margin-top: 80px;
+}
+
+.portfolio .portfolio-content .card {
+  background-color: white;
+}
+
+.portfolio .portfolio-content .card img {
+  max-width: 100%;
+}
+
+.portfolio .portfolio-content .card .info {
+  padding: 20px;
+}
+
+.portfolio .portfolio-content .card .info h3 {
+  margin: 0;
+}
+
+.portfolio .portfolio-content .card .info p {
+  color: #777;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+/* End Portfolio */
+
+
+/* Start Aboutsection */
+.about {
+  padding-top: var(--section-padding);
+  padding-bottom: calc(var(--section-padding) + 60px);
+}
+.about .about-content {
+  margin-top: 100px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+@media (max-width: 991px) {
+  .about .about-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+.about .about-content .image {
+  position: relative;
+  width: 250px;    /*الاصلى div ل*/
+  height: 375px;
+}
+@media (max-width: 991px) {
+  .about .about-content .image {
+    margin: 0 auto 60px;
+  }
+}
+.about .about-content .image::before {
+  content: "";
+  position: absolute;
+  background-color: #ebeced;
+  width: 100px;
+  height: calc(100% + 80px);
+  top: -40px;
+  left: -20px;
+  z-index: -1;
+}
+.about .about-content .image::after {
+  top: -40px;
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 370px;
+  border-left: 80px solid var(--main-color);
+  border-bottom: 80px solid var(--main-color);
+  z-index: -1;
+  right: -90px;
+}
+@media (max-width: 991px) {
+  .about .about-content .image::before,
+  .about .about-content .image::after {
+    display: none;
+  }
+}
+.about .about-content .image img {
+  max-width: 100%;
+}
+.about .about-content .text {
+  flex-basis: calc(100% - 500px);
+}
+.about .about-content .text p:first-of-type {
+  font-weight: bold;
+  line-height: 2;
+  margin-bottom: 50px;
+}
+.about .about-content .text hr {
+  width: 50%;
+  display: inline-block;
+  border-color: var(--main-color);
+}
+.about .about-content .text p:last-of-type {
+  line-height: 2;
+  color: #777;
+}
+/* End About section*/
+
+
+/* Start Contact section*/
+.contact {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+  background-color: var(--section-background);
+}
+.contact .info {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+  text-align: center;
+}
+.contact .info .label {
+  font-size: 35px;
+  font-weight: 800;
+  color: var(--secondary-color);
+  letter-spacing: -2px;
+  margin-bottom: 15px;
+}
+.contact .info .link {
+  display: block;
+  font-size: 35px;
+  font-weight: 800;
+  color: var(--main-color);
+  text-decoration: none;
+}
+.contact .info .social {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  font-size: 16px;
+}
+.contact .info .social i {
+  margin-left: 10px;
+  color: var(--secondary-color);
+}
+@media (max-width: 767px) {
+  .contact .info .label,
+  .contact .info .link {
+    font-size: 25px;
+  }
+}
+/* End Contact section */
+
+/* Start Footer section */
+
+.footer {
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 30px 10px;
+  text-align: center;
+  font-size: 18px;
+}
+.footer span {
+  font-weight: bold;
+  color: var(--main-color);
+}
+
+/* End Footer section */
+
+
+
+
+
+
+
+
+
+
+
+
+
